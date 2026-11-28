@@ -60,10 +60,12 @@
       font-family: var(--body-font-family);
       border-radius: 12px;
       padding: 18px 28px;
-      transition: 0.25s ease;
+      transition: background-color 0.3s ease, color 0.3s ease, opacity 0.3s ease;
     }
 
-    .insight-tabs[data-section-id="{{ section.id }}"] .insight-tab-btn.active {
+    .insight-tabs[data-section-id="{{ section.id }}"] .insight-tab-btn.active,
+    .insight-tabs[data-section-id="{{ section.id }}"] .insight-tab-btn:hover
+     {
       background: var(--brand-primary, #53c295);
       color: #fff;
       opacity: 1;
@@ -196,6 +198,7 @@
       background: var(--brand-primary, #53c295);
       border-radius: 999px;
       flex-shrink: 0;
+      display:none;
     }
 
     .insight-tabs[data-section-id="{{ section.id }}"] .insight-card-date {

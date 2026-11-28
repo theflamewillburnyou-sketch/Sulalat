@@ -5408,7 +5408,7 @@ body > .os-scrollbar {
   }
   .cc-header--sticky .header__cart-count-number {
     position: relative;
-    top: 0.05em;
+    top: 1px;
   }
   .header__search--collapsible-desktop predictive-search,
   .header__search--collapsible-desktop > .search {

@@ -168,6 +168,7 @@
   .site-banner[data-section-id="{{ section.id }}"]::before {
     content: "";
     background: {{ section.settings.overlay_color }};
+    opacity: {{ section.settings.overlay_opacity | divided_by: 100.0 }};
     inset: 0;
     position: absolute;
     z-index: 1;
@@ -259,6 +260,7 @@
     border-radius: {{ section.settings.card_image_radius | default: 20 }}px;
     height:100%;
     object-fit: cover;
+    transition: all 0.3s linear;
   }
 
   .site-banner[data-section-id="{{ section.id }}"] .banner-card-img a {
@@ -266,6 +268,12 @@
     display: block;
     text-decoration: none;
     height:100%;
+    overflow: hidden;
+    border-radius: 20px;
+  }
+
+  .site-banner[data-section-id="{{ section.id }}"] .banner-card-img a:hover img {
+    transform: scale(1.3);
   }
 
   .site-banner[data-section-id="{{ section.id }}"] .banner-card-img .navi {
@@ -524,7 +532,17 @@
       "type": "color",
       "id": "overlay_color",
       "label": "Overlay color",
-      "default": "#00000080"
+      "default": "#000000"
+    },
+    {
+      "type": "range",
+      "id": "overlay_opacity",
+      "label": "Overlay opacity",
+      "min": 0,
+      "max": 100,
+      "step": 5,
+      "unit": "%",
+      "default": 50
     },
     {
       "type": "header",

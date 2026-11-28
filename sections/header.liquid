@@ -231,9 +231,10 @@
     store-header.header.header--overlay .main-nav__item--primary {
       text-transform: none;
       font-size: 17px;
-      font-weight: 300;
+      font-weight: 400;
       letter-spacing: 0.03em;
       padding: 0;
+      line-height: 1.4;
     }
   }
 
@@ -496,7 +497,14 @@
     margin: 0;
     padding: 0;
     width: 18px;
+    height: 18px;
     overflow: visible;
+  }
+
+  header .header__icons #cart-icon-bubble {
+    position: absolute;
+    top: -10px;
+    right: -10px;
   }
 
   /* Keep multi-digit cart counts on one line inside the 18px icon */
@@ -509,6 +517,7 @@
   .header-account {
     position: relative;
     z-index: 40;
+    line-height: 1;
   }
 
   .header-account__toggle {

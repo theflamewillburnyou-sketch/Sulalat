@@ -44,7 +44,6 @@
       border: none;
       background: transparent;
       cursor: pointer;
-      transition: 0.3s;
       font-size: 17px;
       line-height: 18px;
       letter-spacing: 0.03em;
@@ -54,6 +53,13 @@
       font-family: var(--body-font-family);
       border-radius: 12px;
       padding: 25px 35px;
+      transition: background-color 0.3s ease, color 0.3s ease, opacity 0.3s ease;
+    }
+
+    .about-tabs[data-section-id="{{ section.id }}"] .tab-btn:hover {
+      background: var(--theme-clr);
+      color: #fff;
+      opacity: 1;
     }
 
     .about-tabs[data-section-id="{{ section.id }}"] .tab-btn.active {
@@ -1718,6 +1724,11 @@
       font-weight: 500;
       cursor: pointer;
       border: 1px solid rgb(83 194 149 / 20%);
+      transition: all 0.3s linear;
+    }
+    .about-tabs[data-section-id="{{ section.id }}"] .careers-browse:hover {
+      background: var(--theme-clr);
+      color: #fff;
     }
 
     [dir="rtl"] .about-tabs[data-section-id="{{ section.id }}"] .careers-browse {

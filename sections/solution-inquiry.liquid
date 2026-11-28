@@ -151,6 +151,12 @@
       cursor: pointer;
       border: 1px solid rgb(83 194 149 / 20%);
       font-family: var(--secondary-font);
+      transition: all 0.3s linear;
+    }
+
+    .solution-inquiry[data-section-id="{{ section.id }}"] .solution-browse:hover {
+      background: var(--theme-clr);
+      color: #fff;
     }
 
     [dir="rtl"] .solution-inquiry[data-section-id="{{ section.id }}"] .solution-browse {

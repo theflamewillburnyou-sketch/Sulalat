@@ -128,6 +128,31 @@
       font-weight: 400;
       cursor: pointer;
       font-family: var(--secondary-font);
+      outline: 1px solid var(--theme-clr);
+      transition:all 0.5s ease-in-out;
+    }
+
+    .sulalat-contact[data-section-id="{{ section.id }}"] .sulalat-contact__browse:hover{
+      color:var(--theme-clr);
+    }
+
+    .sulalat-contact[data-section-id="{{ section.id }}"] .sulalat-contact__browse::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      right: 0;
+      bottom: 0;
+      width: 0;
+      height: 100%;
+      background: #fff;
+      transition: width .5s ease-in-out;
+      z-index: -1;
+    }
+
+    .sulalat-contact[data-section-id="{{ section.id }}"] .sulalat-contact__browse:hover::before {
+        right: auto;
+        left: 0;
+        width: 100%;
     }
 
     .sulalat-contact[data-section-id="{{ section.id }}"] .sulalat-contact__browse input {
@@ -270,7 +295,7 @@
       color: #fff;
       text-decoration: none;
       font-size: 18px;
-      line-height: 1.55;
+      line-height: 1.7;
       font-weight:400;
     }
 
