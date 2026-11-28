@@ -115,6 +115,10 @@
     background: #53c295;
   }
 
+  .sulalat-related[data-section-id="{{ section.id }}"] .product-card-wishlist-btn {
+    z-index: 1 !important;
+  }
+
   .sulalat-related[data-section-id="{{ section.id }}"] .sulalat-product-card--magenta .sulalat-product-card__media {
     background: #c44d8a;
   }
@@ -225,6 +229,10 @@
     font-size: 16px;
     line-height: 1.45;
     color: #535353;
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    overflow: hidden;
   }
 
   .sulalat-related[data-section-id="{{ section.id }}"] .sulalat-product-card__price {
@@ -619,6 +627,101 @@
       if (readySlider) delete readySlider.dataset.swiperReady;
       tryInit();
     });
+  })();
+</script>
+
+<script>
+  (function () {
+    var sectionId = {{ section.id | json }};
+
+    function getRoot() {
+      return document.querySelector('.sulalat-related[data-section-id="' + sectionId + '"]');
+    }
+
+    function findCardForBtn(btn, root) {
+      var card = btn.closest('.sulalat-product-card');
+      if (card) return card;
+
+      var host = btn.closest('.swiper-slide, li');
+      if (host) {
+        card = host.querySelector('.sulalat-product-card');
+        if (card) return card;
+      }
+
+      var productId = btn.getAttribute('data-product-id');
+      if (productId) {
+        return root.querySelector('.sulalat-product-card[data-product-id="' + productId + '"]');
+      }
+
+      return null;
+    }
+
+    function moveWishlistBtn(btn) {
+      var root = getRoot();
+      if (!root || !btn || !btn.classList || !btn.classList.contains('product-card-wishlist-btn')) return;
+
+      var card = findCardForBtn(btn, root);
+      if (!card || !root.contains(card)) return;
+
+      var media = card.querySelector('.sulalat-product-card__media');
+      if (!media || btn.parentElement === media) return;
+
+      var image = media.querySelector('.sulalat-product-card__image, .sulalat-product-card__icon');
+      if (image) {
+        image.insertAdjacentElement('afterend', btn);
+      } else {
+        media.appendChild(btn);
+      }
+
+      if (!media.dataset.sulalatWishlistGuard) {
+        media.dataset.sulalatWishlistGuard = 'true';
+        media.addEventListener(
+          'click',
+          function (event) {
+            if (event.target.closest('.product-card-wishlist-btn')) {
+              event.preventDefault();
+            }
+          },
+          true
+        );
+      }
+    }
+
+    function scan() {
+      var root = getRoot();
+      if (!root) return;
+
+      root.querySelectorAll('.product-card-wishlist-btn').forEach(moveWishlistBtn);
+
+      document.querySelectorAll('.product-card-wishlist-btn').forEach(function (btn) {
+        var productId = btn.getAttribute('data-product-id');
+        if (!productId) return;
+        if (root.querySelector('.sulalat-product-card[data-product-id="' + productId + '"]')) {
+          moveWishlistBtn(btn);
+        }
+      });
+    }
+
+    function start() {
+      var root = getRoot();
+      if (!root || root.dataset.wishlistMoved === 'true') return;
+      root.dataset.wishlistMoved = 'true';
+
+      scan();
+
+      var observer = new MutationObserver(function () {
+        scan();
+      });
+      observer.observe(root, { childList: true, subtree: true });
+      // Recommendations load lazily on scroll; WLS injects after that.
+      observer.observe(document.documentElement, { childList: true, subtree: true });
+    }
+
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', start);
+    } else {
+      start();
+    }
   })();
 </script>
 

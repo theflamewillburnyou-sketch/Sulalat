@@ -207,8 +207,37 @@ store-header.header.is-scrolled.is-out .main-menu.main-menu--left-mob {
 }
 .header .predictive-search {
     background: #00000000;
-    /* backdrop-filter: blur(12px); */
+    backdrop-filter: blur(12px);
+    color:#fff;
 }
+
+.header__search .font-body {
+    color: #fff;
+}
+
+.header__search .predictive-result__info .predictive-result__title {
+    color: #fff;
+}
+.header__search .predictive-result__sub-title {
+    color: rgba(255 255 255 / 80%);
+}
+
+.header__search .tablist__scroller .tablist__tab[aria-selected=true] {
+    color: #fff;
+}
+
+.header__search #header-search-products .predictive-search__view-all svg.icon {
+    color: #fff!important;
+}
+
+.header__search predictive-search .overlay {
+    display: none;
+}
+
+.header__search .tablist__scroller .tablist__tab{
+  color: rgba(255 255 255 / 70%);
+}
+
 
 body .header predictive-search[open] .search__input {
     background: #ffffff0f;
@@ -321,10 +350,10 @@ footer .footer__main .footer-col ul.footer-menu__links li:last-child {
     display: none;
 }
 
-.sulalat-related .product-card-wishlist-btn {
+/* .sulalat-related .product-card-wishlist-btn {
     left: min(calc(100% - 8vw), 95%);
     top: 15px!important;
-}
+} */
 
 /* secondary-banner  */
 h1.page-banner-heading:empty {
@@ -368,8 +397,7 @@ h1.page-banner-heading:empty {
 
 @media screen and (max-width:1200px){
   .sulalat-related .product-card-wishlist-btn {
-    left: min(calc(100% - 15vw),95%);
-    top: 15px!important;
+    z-index: 1 !important;
 }
   html body.overflow-hidden:after {
       background: #e4e4e400;

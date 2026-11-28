@@ -68,6 +68,8 @@
       text-wrap: balance;
     }
 
+    
+
     .shop-category-products[data-section-id="{{ section.id }}"] .primary-btn{
         width: 100%;
         max-width: 214px;
@@ -114,10 +116,14 @@
       display: block;
       border-radius: 12px;
       overflow: hidden;
-      aspect-ratio: 4 / 5;
+      {% comment %} aspect-ratio: 4 / 5; {% endcomment %}
       text-decoration: none;
       {% comment %} background: #53c295; {% endcomment %}
-      border: 1px solid var(--theme-clr);
+      {% comment %} border: 1px solid var(--theme-clr); {% endcomment %}
+    }
+
+    .shop-category-products[data-section-id="{{ section.id }}"] .sulalat-product-card__media .product-card-wishlist-btn {
+      z-index: 1 !important;
     }
 
     .shop-category-products[data-section-id="{{ section.id }}"] .sulalat-product-card--magenta .sulalat-product-card__media {
@@ -198,6 +204,10 @@
       font-size: 16px;
       line-height: 1.45;
       color: #535353;
+      display: -webkit-box;
+      -webkit-box-orient: vertical;
+      -webkit-line-clamp: 2;
+      overflow: hidden;
     }
 
     .shop-category-products[data-section-id="{{ section.id }}"] .sulalat-product-card__price {
