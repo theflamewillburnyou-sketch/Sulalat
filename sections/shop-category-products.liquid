@@ -398,6 +398,84 @@
       </p>
     {%- endif -%}
   </div>
+
+  <script>
+    (function () {
+      var root = document.querySelector('.shop-category-products[data-section-id="{{ section.id }}"]');
+      if (!root || root.dataset.wishlistMoved === 'true') return;
+      root.dataset.wishlistMoved = 'true';
+
+      function findCardForBtn(btn) {
+        var card = btn.closest('.sulalat-product-card');
+        if (card) return card;
+
+        var li = btn.closest('li');
+        if (li) {
+          card = li.querySelector('.sulalat-product-card');
+          if (card) return card;
+        }
+
+        var productId = btn.getAttribute('data-product-id');
+        if (productId) {
+          return root.querySelector('.sulalat-product-card[data-product-id="' + productId + '"]');
+        }
+
+        return null;
+      }
+
+      function moveWishlistBtn(btn) {
+        if (!btn || !btn.classList || !btn.classList.contains('product-card-wishlist-btn')) return;
+        if (!root.contains(btn) && !btn.getAttribute('data-product-id')) return;
+
+        var card = findCardForBtn(btn);
+        if (!card || !root.contains(card)) return;
+
+        var media = card.querySelector('.sulalat-product-card__media');
+        if (!media) return;
+        if (btn.parentElement === media) return;
+
+        var image = media.querySelector('.sulalat-product-card__image, .sulalat-product-card__icon');
+        if (image) {
+          image.insertAdjacentElement('afterend', btn);
+        } else {
+          media.appendChild(btn);
+        }
+
+        if (!media.dataset.sulalatWishlistGuard) {
+          media.dataset.sulalatWishlistGuard = 'true';
+          media.addEventListener(
+            'click',
+            function (event) {
+              if (event.target.closest('.product-card-wishlist-btn')) {
+                event.preventDefault();
+              }
+            },
+            true
+          );
+        }
+      }
+
+      function scan(node) {
+        if (!node || node.nodeType !== 1) return;
+        if (node.classList && node.classList.contains('product-card-wishlist-btn')) {
+          moveWishlistBtn(node);
+        }
+        if (node.querySelectorAll) {
+          node.querySelectorAll('.product-card-wishlist-btn').forEach(moveWishlistBtn);
+        }
+      }
+
+      scan(root);
+
+      var observer = new MutationObserver(function (mutations) {
+        mutations.forEach(function (mutation) {
+          mutation.addedNodes.forEach(scan);
+        });
+      });
+
+      observer.observe(root, { childList: true, subtree: true });
+    })();
+  </script>
 </section>
 
 {% schema %}

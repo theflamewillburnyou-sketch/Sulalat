@@ -219,6 +219,18 @@
       direction: rtl;
     }
 
+    .blog-section[data-section-id="{{ section.id }}"] .blog-content .blog-read-more {
+      display: block;
+      margin-top: 6px;
+      color: var(--blog-meta-color);
+      font-size: 15px;
+      font-weight: 500;
+      line-height: 1.4;
+      text-decoration: underline;
+      text-underline-offset: 4px;
+      font-family: inherit;
+    }
+
     .blog-section[data-section-id="{{ section.id }}"] .blog-thumb {
         width: 100%;
         flex-shrink: 0;
@@ -445,6 +457,7 @@
                     {% else %}
                       <span class="blog-date" dir="ltr">{{ article.published_at | date: "%d %B %Y" }}</span>
                     {% endif %}
+                <a href="{{ article.url }}" class="blog-read-more">{{ 'blogs.article.read_more' | t }}</a>
               </div>
               <a href="{{ article.url }}" class="blog-thumb">
                 {% if article.image %}
